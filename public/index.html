@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrickAI — AI Cricket Video Analysis</title>
+  <meta name="description" content="Enterprise-level AI-powered cricket video analysis tool. Upload batting or bowling videos for comprehensive technique analysis powered by GPT-4o Vision." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ═══ Background Effects ═══ -->
+  <div class="bg-effects">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- ═══ Header ═══ -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="url(#grad1)" stroke-width="2.5"/>
+            <path d="M12 28 C12 28 16 14 20 12 C24 10 28 24 28 24" stroke="url(#grad2)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="20" y1="8" x2="20" y2="32" stroke="url(#grad1)" stroke-width="1.5" opacity="0.4"/>
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+              <linearGradient id="grad2" x1="12" y1="28" x2="28" y2="12">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Crick<span class="logo-accent">AI</span></span>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        Enterprise Analysis Engine
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ Main App ═══ -->
+  <main class="main container">
+
+    <!-- ─── Hero ─── -->
+    <section class="hero" id="hero">
+      <h1 class="hero-title">
+        AI-Powered <span class="gradient-text">Cricket</span> Video Analysis
+      </h1>
+      <p class="hero-subtitle">
+        Upload your batting or bowling video and get a comprehensive technique analysis powered by GPT-4o Vision. Every stance, every shot, every delivery — scored and analyzed.
+      </p>
+    </section>
+
+    <!-- ─── Step 1: Role Selection ─── -->
+    <section class="step-section" id="step-role">
+      <div class="step-header">
+        <div class="step-number">01</div>
+        <div>
+          <h2 class="step-title">Select Your Role</h2>
+          <p class="step-desc">Choose the type of analysis you need</p>
+        </div>
+      </div>
+      <div class="role-cards">
+        <button class="role-card" data-role="batsman" id="btn-batsman">
+          <div class="role-icon">🏏</div>
+          <h3 class="role-name">Batsman</h3>
+          <p class="role-detail">Batting only: stance, footwork, shot execution, timing, decision making</p>
+          <div class="role-points">7 categories</div>
+        </button>
+        <button class="role-card" data-role="bowler" id="btn-bowler">
+          <div class="role-icon">🎯</div>
+          <h3 class="role-name">Bowler</h3>
+          <p class="role-detail">Bowling only: run-up, release mechanics, variations, line & length</p>
+          <div class="role-points">7 categories</div>
+        </button>
+        <button class="role-card" data-role="wicketkeeper" id="btn-wicketkeeper">
+          <div class="role-icon">🧤</div>
+          <h3 class="role-name">Wicketkeeper</h3>
+          <p class="role-detail">Wicketkeeping only: stance, glove work, catching, stumping, diving</p>
+          <div class="role-points">6 categories</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ─── Step 2: Upload ─── -->
+    <section class="step-section hidden" id="step-upload">
+      <div class="step-header">
+        <div class="step-number">02</div>
+        <div>
+          <h2 class="step-title">Upload Video</h2>
+          <p class="step-desc">Drag & drop or click to select your cricket video</p>
+        </div>
+      </div>
+      <div class="upload-zone" id="upload-zone">
+        <div class="upload-content">
+          <div class="upload-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="upload-text">Drop your video here</p>
+          <p class="upload-hint">MP4, AVI, MOV, WebM • Max 100MB</p>
+          <button class="upload-btn" id="upload-btn">Choose File</button>
+        </div>
+        <input type="file" id="file-input" accept="video/*" hidden />
+      </div>
+      <div class="video-preview hidden" id="video-preview">
+        <video id="preview-player" controls></video>
+        <div class="preview-info">
+          <span id="preview-name"></span>
+          <span id="preview-size"></span>
+          <button class="remove-btn" id="remove-video">✕ Remove</button>
+        </div>
+      </div>
+      <button class="analyze-btn hidden" id="analyze-btn">
+        <span class="analyze-btn-text">🚀 Analyze Video</span>
+        <span class="analyze-btn-loader hidden">
+          <span class="spinner"></span> Uploading...
+        </span>
+      </button>
+    </section>
+
+    <!-- ─── Step 3: Processing ─── -->
+    <section class="step-section hidden" id="step-processing">
+      <div class="step-header">
+        <div class="step-number">03</div>
+        <div>
+          <h2 class="step-title">AI Analysis in Progress</h2>
+          <p class="step-desc" id="processing-message">Preparing your video...</p>
+        </div>
+      </div>
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-text">
+          <span id="progress-percent">0%</span>
+          <span id="progress-stage">Queued</span>
+        </div>
+      </div>
+      <div class="processing-stages">
+        <div class="stage" id="stage-queue">
+          <div class="stage-dot active"></div>
+          <span>Queued</span>
+        </div>
+        <div class="stage-line"></div>
+        <div class="stage" id="stage-frames">
+          <div class="stage-dot"></div>
+          <span>Extracting Frames</span>
+        </div>
+        <div class="stage-line"></div>
+        <div class="stage" id="stage-ai">
+          <div class="stage-dot"></div>
+          <span>AI Analysis</span>
+        </div>
+        <div class="stage-line"></div>
+        <div class="stage" id="stage-done">
+          <div class="stage-dot"></div>
+          <span>Complete</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Step 4: Results ─── -->
+    <section class="step-section hidden" id="step-results">
+      <div class="step-header">
+        <div class="step-number">04</div>
+        <div>
+          <h2 class="step-title">Analysis Results</h2>
+          <p class="step-desc">Comprehensive technique breakdown</p>
+        </div>
+      </div>
+
+      <!-- Video contents (what happened in the video) -->
+      <div class="video-contents-card hidden" id="video-contents-card">
+        <h4 class="video-contents-title">📹 Video contents</h4>
+        <p class="video-contents-text" id="video-contents-text"></p>
+      </div>
+
+      <!-- Invalid video message (when role doesn't match video) -->
+      <div class="invalid-video-card hidden" id="invalid-video-card">
+        <div class="invalid-video-icon">⚠️</div>
+        <p class="invalid-video-message" id="invalid-video-message">Please upload a valid respective video.</p>
+      </div>
+
+      <!-- Overall Score Card -->
+      <div class="overall-card" id="overall-card">
+        <div class="overall-score-ring">
+          <svg viewBox="0 0 120 120" class="score-ring-svg">
+            <circle cx="60" cy="60" r="52" class="score-ring-bg"/>
+            <circle cx="60" cy="60" r="52" class="score-ring-fill" id="overall-ring"/>
+          </svg>
+          <div class="score-ring-text">
+            <span class="score-ring-value" id="overall-score">0</span>
+            <span class="score-ring-label">/ 10</span>
+          </div>
+        </div>
+        <div class="overall-info">
+          <h3 class="overall-title" id="overall-title">Overall Score</h3>
+          <p class="overall-summary" id="overall-summary"></p>
+          <div class="overall-meta">
+            <span id="meta-role" class="meta-badge"></span>
+            <span id="meta-frames" class="meta-badge"></span>
+            <span id="meta-time" class="meta-badge"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strengths & Weaknesses -->
+      <div class="sw-grid">
+        <div class="sw-card strengths-card">
+          <h4 class="sw-title">💪 Top Strengths</h4>
+          <ul class="sw-list" id="strengths-list"></ul>
+        </div>
+        <div class="sw-card weaknesses-card">
+          <h4 class="sw-title">⚠️ Key Weaknesses</h4>
+          <ul class="sw-list" id="weaknesses-list"></ul>
+        </div>
+        <div class="sw-card recommendations-card">
+          <h4 class="sw-title">🎯 Recommendations</h4>
+          <ul class="sw-list" id="recommendations-list"></ul>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="categories-grid" id="categories-grid"></div>
+
+      <!-- Scores Data Table -->
+      <div class="scores-table-section" id="scores-table-section">
+        <h3 class="scores-table-heading">📊 Analysis scores</h3>
+        <div class="table-wrapper">
+          <table class="scores-data-table" id="scores-data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Category</th>
+                <th>Metric</th>
+                <th class="th-score">Score</th>
+                <th>Comment</th>
+              </tr>
+            </thead>
+            <tbody id="scores-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- New Analysis Button -->
+      <button class="new-analysis-btn" id="new-analysis-btn">
+        🏏 Analyze Another Video
+      </button>
+    </section>
+
+    <!-- ─── Error State ─── -->
+    <section class="step-section hidden" id="step-error">
+      <div class="error-card">
+        <div class="error-icon">❌</div>
+        <h3 class="error-title">Analysis Failed</h3>
+        <p class="error-message" id="error-message">Something went wrong.</p>
+        <button class="retry-btn" id="retry-btn">Try Again</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>CrickAI v1.0 • Powered by OpenAI GPT-4o Vision</span>
+      <span>Enterprise Cricket Analysis Engine</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

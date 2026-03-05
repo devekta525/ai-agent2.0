@@ -1,0 +1,27 @@
+{
+  "name": "crickai",
+  "version": "1.0.0",
+  "description": "Enterprise-level AI Cricket Video Analysis Tool powered by OpenAI GPT-4o Vision",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "workers": "node src/workers/startWorkers.js",
+    "dev": "node src/server.js & node src/workers/startWorkers.js"
+  },
+  "keywords": ["cricket", "ai", "video-analysis", "openai", "gpt4o"],
+  "license": "MIT",
+  "dependencies": {
+    "bullmq": "^5.1.0",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "fluent-ffmpeg": "^2.1.3",
+    "ioredis": "^5.3.2",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^4.28.0",
+    "uuid": "^9.0.0",
+    "winston": "^3.11.0"
+  }
+}
